@@ -1,0 +1,637 @@
+// ============================================================
+// TokenX Design System
+// Palette: warm paper neutral + deep navy ink + amber LED accent
+// (a nod to departure-board / queue-counter displays), teal for
+// live/success states, coral for priority/error states.
+// Type: Space Grotesk (display) / Inter (body) / JetBrains Mono (digits)
+// ============================================================
+
+$bg: #f6f5f1;
+$surface: #ffffff;
+$ink: #14213d;
+$ink-soft: #55617a;
+$board-bg: #0f1b2e;
+$board-bg-alt: #16273f;
+$amber: #f2a93b;
+$teal: #1f7a6c;
+$coral: #e15b4f;
+$line: #ddd9ce;
+
+$font-display: 'Space Grotesk', sans-serif;
+$font-body: 'Inter', sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+$radius: 10px;
+
+// ---------------- Reset & base ----------------
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $ink;
+  font-family: $font-body;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-display;
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+h2 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+}
+
+a {
+  color: $ink;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid $amber;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+// ---------------- Layout ----------------
+.app-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.page__subtitle {
+  color: $ink-soft;
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-loading {
+  padding: 3rem;
+  text-align: center;
+  color: $ink-soft;
+}
+
+// ---------------- Navbar ----------------
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  background: $surface;
+  border-bottom: 1px solid $line;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  &__brand {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: $ink;
+
+    span {
+      color: $amber;
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 1.25rem;
+    flex: 1;
+
+    a {
+      text-decoration: none;
+      color: $ink-soft;
+      font-weight: 500;
+      font-size: 0.95rem;
+
+      &:hover {
+        color: $ink;
+      }
+    }
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  &__name {
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+}
+
+// ---------------- Buttons ----------------
+.btn {
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: $radius;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &--primary {
+    background: $ink;
+    color: #fff;
+    &:hover:not(:disabled) {
+      background: lighten($ink, 8%);
+    }
+  }
+
+  &--secondary {
+    background: $teal;
+    color: #fff;
+  }
+
+  &--success {
+    background: $teal;
+    color: #fff;
+  }
+
+  &--danger {
+    background: transparent;
+    border-color: $coral;
+    color: $coral;
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: $line;
+    color: $ink;
+  }
+
+  &--sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  &--lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+// ---------------- Forms ----------------
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 3rem;
+}
+
+.auth-card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius * 1.5;
+  padding: 2.25rem;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__subtitle {
+    color: $ink-soft;
+    margin-top: -0.6rem;
+    font-size: 0.9rem;
+  }
+
+  &__footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: $ink-soft;
+  }
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $ink-soft;
+}
+
+input,
+select {
+  font-family: $font-body;
+  font-size: 0.95rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid $line;
+  border-radius: $radius * 0.7;
+  background: #fff;
+  color: $ink;
+
+  &:focus {
+    border-color: $ink;
+  }
+}
+
+.inline-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+  margin-bottom: 1.25rem;
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  input,
+  select {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: $radius * 0.7;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+
+  &--error {
+    background: rgba($coral, 0.1);
+    color: darken($coral, 10%);
+  }
+
+  &--info {
+    background: rgba($teal, 0.1);
+    color: darken($teal, 5%);
+  }
+}
+
+// ---------------- Badges ----------------
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: $line;
+  color: $ink-soft;
+
+  &--waiting {
+    background: rgba($amber, 0.18);
+    color: darken($amber, 25%);
+  }
+  &--called,
+  &--serving {
+    background: rgba($teal, 0.15);
+    color: $teal;
+  }
+  &--completed {
+    background: rgba($teal, 0.15);
+    color: $teal;
+  }
+  &--cancelled,
+  &--skipped,
+  &--no_show {
+    background: rgba($coral, 0.12);
+    color: $coral;
+  }
+  &--priority {
+    background: rgba($coral, 0.15);
+    color: $coral;
+    margin-right: 0.4rem;
+  }
+}
+
+// ---------------- Signature: split-flap Now Serving board ----------------
+.board {
+  background: linear-gradient(180deg, $board-bg 0%, $board-bg-alt 100%);
+  border-radius: $radius * 1.2;
+  padding: 1.25rem 1.5rem;
+  color: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 220px;
+
+  &__label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  &__row {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  &__footer {
+    font-size: 0.8rem;
+    color: $amber;
+    font-weight: 500;
+  }
+}
+
+.flap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.8rem;
+  background: #1c2e48;
+  border-radius: 4px;
+  font-family: $font-mono;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: $amber;
+  perspective: 200px;
+
+  &__char {
+    display: inline-block;
+  }
+
+  &--flipping &__char {
+    animation: flip-down 0.22s ease-in;
+  }
+}
+
+@keyframes flip-down {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(-90deg);
+    opacity: 0.3;
+  }
+}
+
+// ---------------- Branch / counter selection grids ----------------
+.branch-grid,
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.branch-card {
+  text-align: left;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: $ink;
+  }
+
+  &--active {
+    border-color: $amber;
+    box-shadow: 0 0 0 1px $amber;
+  }
+
+  &__type {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $amber;
+    font-weight: 700;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-weight: 600;
+  }
+
+  &__city {
+    font-size: 0.85rem;
+    color: $ink-soft;
+  }
+}
+
+.counter-section {
+  margin-top: 1.5rem;
+}
+
+.counter-card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+// ---------------- Token list ----------------
+.token-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.token-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 0.75rem 1rem;
+
+  &__code {
+    font-family: $font-mono;
+    font-weight: 700;
+    font-size: 1.1rem;
+    min-width: 70px;
+  }
+
+  &__details {
+    flex: 1;
+  }
+
+  &__service {
+    font-weight: 600;
+  }
+
+  &__branch {
+    font-size: 0.85rem;
+    color: $ink-soft;
+  }
+
+  &__wait {
+    font-size: 0.85rem;
+    color: $ink-soft;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+}
+
+// ---------------- Staff console ----------------
+.staff-board-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.serving-panel {
+  background: $surface;
+  border: 1px solid $line;
+  border-left: 4px solid $teal;
+  border-radius: $radius * 0.7;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+// ---------------- Admin dashboard ----------------
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $line;
+
+  &__btn {
+    background: none;
+    border: none;
+    padding: 0.6rem 0.2rem;
+    margin-right: 1.25rem;
+    font-family: $font-display;
+    font-weight: 600;
+    color: $ink-soft;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+
+    &--active {
+      color: $ink;
+      border-color: $amber;
+    }
+  }
+}
+
+.admin-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  overflow: hidden;
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid $line;
+    font-size: 0.9rem;
+  }
+
+  th {
+    background: $bg;
+    font-family: $font-display;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: $ink-soft;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: center;
+
+  &__value {
+    font-family: $font-mono;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: $ink;
+  }
+
+  span:last-child {
+    font-size: 0.8rem;
+    color: $ink-soft;
+  }
+}
